@@ -1,63 +1,27 @@
-﻿Console.Clear();
-
-var student = new Student
+﻿void PrintGradeReport(IEnumerable<IGradable> assessments)
 {
-    Id = "S1",
-    Name = "Abeba",
-    Age = 20,
-    GPA = 3.8m
-};
+    Console.WriteLine("--- Grade Report ---");
 
-
-
-Console.WriteLine(
-    $"Student: {student.Name}, Age: {student.Age}, GPA: {student.GPA}"
-);
-
-
-try
-{
-    var invalidName = new Student
+    foreach (IGradable item in assessments)
     {
-        Id = "S2",
-        Name = "",
-        Age = 20,
-        GPA = 3.0m
-    };
-}
-catch (ArgumentException ex)
-{
-    Console.WriteLine($"Invalid name: {ex.Message}");
+        Console.WriteLine($"{item.Title}: {item.CalculateGrade():F2}% ");
+    }
 }
 
-try
-{
-    var invalidAge = new Student
-    {
-        Id = "S3",
-        Name = "Test",
-        Age = 12,
-        GPA = 3.0m
-    };
-}
-catch (ArgumentOutOfRangeException ex)
-{
-    Console.WriteLine($"Invalid age: {ex.Message}");
-}
+IGradable[] cohortAssessments = [
+    new Quiz {
+        Title = "C# Basics",
+        CorrectAnswers = 18,
+        TotalQuestions = 20
+    },
 
-try
-{
-    var invalidGpa = new Student
-    {
-        Id = "S4",
-        Name = "Test",
-        Age = 20,
-        GPA = 5.0m
-    };
-}
-catch (ArgumentOutOfRangeException ex)
-{
-    Console.WriteLine($"Invalid GPA: {ex.Message}");
-}
+    new LabAssignment {
+        Title = "Registration API",
+        FunctionalityScore = 90m,
+        CodeQualityScore = 85m
+    }
+];
 
+Console.Clear();
+PrintGradeReport(cohortAssessments);
 Console.ReadKey();
