@@ -1,13 +1,63 @@
-﻿// Legacy implementation: using double for financial data
-decimal grantPerStudent = 1999.99m;
-decimal totalAllocation = grantPerStudent * 100_000m;
+﻿Console.Clear();
 
-Console.WriteLine($"Grant per student: {grantPerStudent}");
-Console.WriteLine($"Total allocated: {totalAllocation}");
-Console.WriteLine($"Total allocated (formatted): {totalAllocation:F2}");
+var student = new Student
+{
+    Id = "S1",
+    Name = "Abeba",
+    Age = 20,
+    GPA = 3.8m
+};
 
-decimal firstValue = 0.1m;
-decimal secondValue = 0.2m;
-decimal result = firstValue + secondValue;
 
-Console.WriteLine($"0.1 + 0.2 = {result:R}");
+
+Console.WriteLine(
+    $"Student: {student.Name}, Age: {student.Age}, GPA: {student.GPA}"
+);
+
+
+try
+{
+    var invalidName = new Student
+    {
+        Id = "S2",
+        Name = "",
+        Age = 20,
+        GPA = 3.0m
+    };
+}
+catch (ArgumentException ex)
+{
+    Console.WriteLine($"Invalid name: {ex.Message}");
+}
+
+try
+{
+    var invalidAge = new Student
+    {
+        Id = "S3",
+        Name = "Test",
+        Age = 12,
+        GPA = 3.0m
+    };
+}
+catch (ArgumentOutOfRangeException ex)
+{
+    Console.WriteLine($"Invalid age: {ex.Message}");
+}
+
+try
+{
+    var invalidGpa = new Student
+    {
+        Id = "S4",
+        Name = "Test",
+        Age = 20,
+        GPA = 5.0m
+    };
+}
+catch (ArgumentOutOfRangeException ex)
+{
+    Console.WriteLine($"Invalid GPA: {ex.Message}");
+}
+
+Console.ReadKey();
